@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'views/login_view.dart';
 import 'views/home_view.dart';
+import 'views/register_view.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -12,37 +14,56 @@ Future<void> main() async {
 class MovieApp extends StatelessWidget {
   const MovieApp({super.key});
 
+  static const Color _backgroundColor = Color(0xFF15171E);
+  static const Color _surfaceColor = Color(0xFF1E212B);
+  static const Color _accentColor = Color(0xFFF5C518);
+  static const Color _secondaryTextColor = Color(0xFFA0A5B1);
+
   @override
   Widget build(BuildContext context) {
     final baseTextTheme = Theme.of(context).textTheme;
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Movie Catalog',
+      title: 'kino',
       theme: ThemeData(
         useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF6F7F9),
+        scaffoldBackgroundColor: _backgroundColor,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF111827),
-          brightness: Brightness.light,
-          surface: Colors.white,
+          seedColor: _accentColor,
+          brightness: Brightness.dark,
+          surface: _surfaceColor,
+          primary: _accentColor,
+          secondary: _accentColor,
+          onPrimary: _backgroundColor,
+          onSecondary: _backgroundColor,
+          onSurface: Colors.white,
+          surfaceContainerHighest: _surfaceColor,
         ),
         textTheme: GoogleFonts.interTextTheme(baseTextTheme).copyWith(
-          bodyLarge: GoogleFonts.inter(),
-          bodyMedium: GoogleFonts.inter(),
-          titleLarge: GoogleFonts.inter(fontWeight: FontWeight.w700),
-          titleMedium: GoogleFonts.inter(fontWeight: FontWeight.w600),
+          bodyLarge: GoogleFonts.inter(color: Colors.white),
+          bodyMedium: GoogleFonts.inter(color: Colors.white),
+          titleLarge: GoogleFonts.inter(fontWeight: FontWeight.w700, color: Colors.white),
+          titleMedium: GoogleFonts.inter(fontWeight: FontWeight.w600, color: Colors.white),
         ),
         appBarTheme: const AppBarTheme(
           backgroundColor: Colors.transparent,
           surfaceTintColor: Colors.transparent,
-          foregroundColor: Color(0xFF111827),
+          foregroundColor: Colors.white,
         ),
         chipTheme: const ChipThemeData(
-          backgroundColor: Color(0xFFE5E7EB),
-          side: BorderSide.none,
+          backgroundColor: _surfaceColor,
+          selectedColor: _accentColor,
+          disabledColor: _surfaceColor,
+          side: BorderSide(color: Color(0xFF374151)),
         ),
+        cardColor: _surfaceColor,
+        dividerColor: _secondaryTextColor,
       ),
+      routes: {
+        '/login': (_) => const LoginView(),
+        '/register': (_) => const RegisterView(),
+      },
       home: const HomeView(),
     );
   }

@@ -1,5 +1,5 @@
-name: movie_mobile
-description: A clean movie catalog app built with Flutter.
+name: kino
+description: Kino — A clean movie catalog app built with Flutter.
 publish_to: 'none'
 
 version: 1.0.0+1

@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/movie_repository.dart';
@@ -25,7 +23,6 @@ class MovieCatalogState {
   final String query;
   final String selectedCategory;
   final MovieSortOption sortOption;
-  final int visibleCount;
   final bool isLoading;
   final bool isRefreshing;
   final String? errorMessage;
@@ -35,7 +32,6 @@ class MovieCatalogState {
     required this.query,
     required this.selectedCategory,
     required this.sortOption,
-    required this.visibleCount,
     required this.isLoading,
     required this.isRefreshing,
     required this.errorMessage,
@@ -46,7 +42,6 @@ class MovieCatalogState {
         query = '',
         selectedCategory = 'Semua',
         sortOption = MovieSortOption.newest,
-        visibleCount = 12,
         isLoading = true,
         isRefreshing = false,
         errorMessage = null;
@@ -56,7 +51,6 @@ class MovieCatalogState {
     String? query,
     String? selectedCategory,
     MovieSortOption? sortOption,
-    int? visibleCount,
     bool? isLoading,
     bool? isRefreshing,
     String? errorMessage,
@@ -66,7 +60,6 @@ class MovieCatalogState {
       query: query ?? this.query,
       selectedCategory: selectedCategory ?? this.selectedCategory,
       sortOption: sortOption ?? this.sortOption,
-      visibleCount: visibleCount ?? this.visibleCount,
       isLoading: isLoading ?? this.isLoading,
       isRefreshing: isRefreshing ?? this.isRefreshing,
       errorMessage: errorMessage,
@@ -103,9 +96,7 @@ class MovieCatalogState {
     return filtered;
   }
 
-  List<Movie> get visibleMovies => filteredMovies.take(visibleCount).toList(growable: false);
-
-  bool get canLoadMore => visibleCount < filteredMovies.length;
+  List<Movie> get visibleMovies => filteredMovies;
 
   bool get hasData => allMovies.isNotEmpty;
 
@@ -134,8 +125,6 @@ class MovieCatalogController extends StateNotifier<MovieCatalogState> {
     loadMovies();
   }
 
-  static const int _pageSize = 12;
-
   final MovieRepository _repository;
 
   Future<void> loadMovies({bool refresh = false}) async {
@@ -143,7 +132,6 @@ class MovieCatalogController extends StateNotifier<MovieCatalogState> {
       state = state.copyWith(
         isRefreshing: true,
         errorMessage: null,
-        visibleCount: _pageSize,
       );
     } else {
       state = state.copyWith(
@@ -159,7 +147,6 @@ class MovieCatalogController extends StateNotifier<MovieCatalogState> {
         isLoading: false,
         isRefreshing: false,
         errorMessage: null,
-        visibleCount: math.min(_pageSize, movies.length),
       );
     } catch (error) {
       state = state.copyWith(
@@ -173,7 +160,6 @@ class MovieCatalogController extends StateNotifier<MovieCatalogState> {
   void setQuery(String query) {
     state = state.copyWith(
       query: query,
-      visibleCount: _pageSize,
       errorMessage: null,
     );
   }
@@ -181,7 +167,6 @@ class MovieCatalogController extends StateNotifier<MovieCatalogState> {
   void setCategory(String category) {
     state = state.copyWith(
       selectedCategory: category,
-      visibleCount: _pageSize,
       errorMessage: null,
     );
   }
@@ -189,7 +174,6 @@ class MovieCatalogController extends StateNotifier<MovieCatalogState> {
   void setSort(MovieSortOption sortOption) {
     state = state.copyWith(
       sortOption: sortOption,
-      visibleCount: _pageSize,
       errorMessage: null,
     );
   }
@@ -199,16 +183,7 @@ class MovieCatalogController extends StateNotifier<MovieCatalogState> {
       query: '',
       selectedCategory: 'Semua',
       sortOption: MovieSortOption.newest,
-      visibleCount: _pageSize,
       errorMessage: null,
-    );
-  }
-
-  void loadMore() {
-    if (!state.canLoadMore) return;
-
-    state = state.copyWith(
-      visibleCount: math.min(state.visibleCount + _pageSize, state.filteredMovies.length),
     );
   }
 }

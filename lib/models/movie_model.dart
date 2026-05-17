@@ -28,8 +28,8 @@ class Movie {
       id: _readString(json['id'], fallback: 'unknown-id'),
       judul: _readString(json['judul'], fallback: 'Tanpa Judul'),
       ringkasan: _readString(json['ringkasan'], fallback: 'Ringkasan tidak tersedia.'),
-      gambarPoster: _sanitizeUrl(_readString(json['gambar_poster'])),
-      gambarSampul: _sanitizeUrl(_readString(json['gambar_sampul'])),
+      gambarPoster: _sanitizeImageUrl(_readString(json['gambar_poster'])),
+      gambarSampul: _sanitizeImageUrl(_readString(json['gambar_sampul'])),
       tanggalRilis: _readDate(json['tanggal_rilis']),
       tanggalRilisEpoch: _readDateEpoch(json['tanggal_rilis']),
       skorRating: _readInt(json['skor_rating'], fallback: 0),
@@ -162,5 +162,22 @@ class Movie {
     if (uri == null) return '';
     if (!(uri.isScheme('http') || uri.isScheme('https'))) return '';
     return value;
+  }
+
+  static String _sanitizeImageUrl(String value) {
+    if (value.isEmpty) return '';
+    final uri = Uri.tryParse(value);
+    if (uri == null) return '';
+    if (!(uri.isScheme('http') || uri.isScheme('https'))) return '';
+
+    if (_looksLikeImagePath(uri.path)) {
+      return value;
+    }
+
+    return '';
+  }
+
+  static bool _looksLikeImagePath(String path) {
+    return RegExp(r'\.(png|jpe?g|webp|gif|bmp|avif|svg)$', caseSensitive: false).hasMatch(path);
   }
 }
