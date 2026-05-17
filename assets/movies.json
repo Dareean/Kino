@@ -1,0 +1,46 @@
+[
+  {
+    "id": "1",
+    "judul": "Dune: Part Two",
+    "ringkasan": "Paul Atreides bersatu dengan Chani dan Fremen dalam perjalanan balas dendam melawan pihak yang menghancurkan keluarganya.",
+    "gambar_poster": "https://image.tmdb.org/t/p/w500/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg",
+    "gambar_sampul": "https://image.tmdb.org/t/p/original/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg",
+    "tanggal_rilis": 2024,
+    "skor_rating": "8",
+    "kategori": ["Science Fiction", "Adventure"],
+    "url_trailer": "https://www.youtube.com/watch?v=Way9Dexny3w"
+  },
+  {
+    "id": "2",
+    "judul": "The Batman",
+    "ringkasan": "Batman menyelidiki serangkaian pembunuhan yang mengungkap korupsi mendalam di Gotham City.",
+    "gambar_poster": "https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+    "gambar_sampul": "https://image.tmdb.org/t/p/original/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+    "tanggal_rilis": "2022",
+    "skor_rating": 8.2,
+    "kategori": "Action, Crime, Drama",
+    "url_trailer": "https://www.youtube.com/watch?v=mqqft2x_Aa4"
+  },
+  {
+    "id": "3",
+    "judul": "Inside Out 2",
+    "ringkasan": "Riley menghadapi emosi baru saat memasuki masa remaja, memicu kekacauan yang akrab namun menyentuh.",
+    "gambar_poster": "ybwbc",
+    "gambar_sampul": "ybwbc",
+    "tanggal_rilis": "2024-06-14",
+    "skor_rating": "invalid",
+    "kategori": ["Animation", "Family", "Comedy"],
+    "url_trailer": "ybwbc"
+  },
+  {
+    "id": "4",
+    "judul": "Oppenheimer",
+    "ringkasan": "Kisah J. Robert Oppenheimer dan perannya dalam pengembangan bom atom dalam ketegangan moral yang intens.",
+    "gambar_poster": "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2c5.jpg",
+    "gambar_sampul": "https://image.tmdb.org/t/p/original/8Gxv8gSFCU0XGDykEGv7zR1n2c5.jpg",
+    "tanggal_rilis": 2023,
+    "skor_rating": "8.7",
+    "kategori": ["Drama", "History"],
+    "url_trailer": "https://www.youtube.com/watch?v=uYPbbksJxIg"
+  }
+]
